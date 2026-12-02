@@ -8,7 +8,7 @@
 # platform even for the arm64 image. Ported from the Home Assistant add-on
 # con-ant/hass-addons (claudecode/Dockerfile). Drop the stage and --index once a
 # ttyd release newer than 1.7.7 ships, but keep the shim or re-check it.
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:4b150b48b4116e2a22f2c39cc27025fbf4f153e2078fd3b14d159fdb5c7279da AS ttyd-client
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS ttyd-client
 # A failed download in `curl | tar` / `curl | bash` must fail the build.
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
@@ -32,7 +32,7 @@ COPY ttyd-client/ /ttyd-client/
 RUN node /ttyd-client/inject-wasm-shim.js /ttyd/html/dist/inline.html /ttyd-client/wasm-shim.html
 
 # Base images are pinned by digest; Dependabot opens a PR when they move.
-FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
